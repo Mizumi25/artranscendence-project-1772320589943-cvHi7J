@@ -1,0 +1,116 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizumi Kaito - Digital Artist & Web Developer</title>
+    <meta name="description" content="Mizumi Kaito's minimalist and modern portfolio landing page.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a202c; /* Dark background for track */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568; /* Slightly lighter thumb */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* Lighter on hover */
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="absolute top-0 left-0 w-full z-10 py-6 px-8 lg:px-16">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="#" class="text-2xl font-bold tracking-tight text-white nav-item">Mizumi Kaito</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300 nav-item">About</a>
+                <a href="#projects" class="text-gray-300 hover:text-white transition-colors duration-300 nav-item">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-300 nav-item">Contact</a>
+            </div>
+            <button class="md:hidden text-white focus:outline-none nav-item">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <!-- Background gradient overlay for depth -->
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-950 to-black opacity-90"></div>
+        
+        <!-- Subtle background pattern/texture (optional, can be done with CSS or SVG) -->
+        <div class="absolute inset-0 z-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23a0aec0\' fill-opacity=\'0.1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+
+        <div class="relative z-10 p-4 max-w-3xl mx-auto">
+            <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight mb-4 hero-text">
+                Hi, I'm <span class="text-blue-400">Mizumi Kaito</span>
+            </h1>
+            <p class="text-2xl lg:text-3xl text-gray-300 mb-8 hero-text">
+                A Digital Artist & Full-Stack Web Developer.
+            </p>
+            <p class="text-lg text-gray-400 mb-10 max-w-xl mx-auto hero-text">
+                Crafting immersive digital experiences with a blend of creativity and code. From Gingoog City to the digital world.
+            </p>
+            <a href="#projects" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl hero-button">
+                View My Work
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 Mizumi Kaito. All rights reserved.</p>
+    </footer>
+
+    <!-- GSAP Animations Script -->
+    <script>
+        // Ensure GSAP is loaded before attempting to use it
+        if (typeof gsap !== 'undefined') {
+            gsap.config({
+                nullTargetWarn: false // Suppress warnings for elements not found if they are optional
+            });
+
+            // Header navigation items animation
+            gsap.from(".nav-item", {
+                duration: 0.8,
+                y: -30,
+                opacity: 0,
+                stagger: 0.1,
+                ease: "power3.out"
+            });
+
+            // Hero section text animation
+            gsap.from(".hero-text", {
+                duration: 1.2,
+                y: 50,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "power3.out",
+                delay: 0.5 // Delay after header animation
+            });
+
+            // Hero button animation
+            gsap.from(".hero-button", {
+                duration: 1,
+                y: 30,
+                opacity: 0,
+                ease: "back.out(1.7)",
+                delay: 1.5 // Delay after text animation
+            });
+        } else {
+            console.error("GSAP not loaded. Check CDN link.");
+        }
+    </script>
+</body>
+</html>
